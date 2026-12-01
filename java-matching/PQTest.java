@@ -4,8 +4,8 @@ public class PQTest {
     public static void main(String[] args){
         PriorityQueue<Order> sellPq = new PriorityQueue<>(
             (a,b) -> {
-                if (a.stockPrice != b.stockPrice){
-                    return Integer.compare(a.stockPrice, b.stockPrice);
+                if (a.getStockPrice() != b.getStockPrice()){
+                    return Integer.compare(a.getStockPrice(), b.getStockPrice());
                 }
                 return Integer.compare(a.getNumber(), b.getNumber());
             }
@@ -13,8 +13,8 @@ public class PQTest {
 
         PriorityQueue<Order> buyPq = new PriorityQueue<>(
             (a,b) -> {
-                if (a.stockPrice != b.stockPrice){
-                    return Integer.compare(-a.stockPrice, -b.stockPrice);
+                if (a.getStockPrice() != b.getStockPrice()){
+                    return Integer.compare(-a.getStockPrice(), -b.getStockPrice());
                 }
                 return Integer.compare(a.getNumber(), b.getNumber());
             }
