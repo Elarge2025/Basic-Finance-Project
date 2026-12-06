@@ -82,3 +82,6 @@ submit(new)
 
 print("남은 매수:", [(t[2].number, t[2].stock_price, t[2].order_quantity) for t in buy_heap])
 print("남은 매도:", [(t[2].number, t[2].stock_price, t[2].order_quantity) for t in sell_heap])
+
+conn.commit()
+conn.close()
